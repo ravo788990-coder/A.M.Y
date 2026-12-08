@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>AMY — Assistant Made for You</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">A</div><div><strong>A.M.Y</strong><small>Assistant Made for You</small></div></div>
+  <nav>
+    <button class="nav active" data-view="home">⌂ <span>Home</span></button>
+    <button class="nav" data-view="calendar">▦ <span>Calendar</span></button>
+    <button class="nav" data-view="reminders">◷ <span>Reminders</span></button>
+    <button class="nav" data-view="bills">＄ <span>Bills & renewals</span></button>
+    <button class="nav" data-view="forgotten">✦ <span>Forgotten things</span></button>
+  </nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span> Your private workspace<br><small>Saved on this device</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><p class="eyebrow" id="today-label">YOUR DAY, YOUR WAY</p><h1 id="page-title">Good day.</h1></div><button class="profile-pill" id="settings-btn">⚙ <span>Settings</span></button></header>
+
+<section class="view active" id="view-home">
+  <div class="welcome-card">
+    <div class="amy-copy"><span class="tag">YOUR PERSONAL ASSISTANT</span><h2 id="amy-greeting">I'm AMY. Let's get your life together.</h2><p id="amy-line">I'll handle the little things trying to become big things.</p>
+      <div class="quick-actions"><button class="primary" data-open="reminder-modal">＋ Add a reminder</button><button class="ghost" data-open="event-modal">＋ Add an event</button></div>
+    </div>
+    <div class="amy-character" aria-label="AMY assistant character"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="amy-figure"><div class="antenna"></div><div class="head"><i class="eye left"></i><i class="eye right"></i><div class="cheek left"></div><div class="cheek right"></div><div class="mouth"></div></div><div class="neck"></div><div class="body"><span>A</span></div><div class="arm arm-left"></div><div class="arm arm-right"></div></div><div class="speech-bubble">Hey, human.</div></div>
+  </div>
+  <div class="roast-card"><div><span class="tag">TODAY'S PERSONAL DAILY ROAST</span><h3 id="roast-text">Loading your lovingly disrespectful reality check…</h3><small id="roast-sub">A little accountability, served with affection.</small></div><button class="icon-btn" id="new-roast" title="New roast">↻</button></div>
+  <div class="section-heading"><div><p class="eyebrow">THE IMPORTANT STUFF</p><h2>Your life radar</h2></div><span class="muted" id="overview-date"></span></div>
+  <div class="stats-grid">
+    <article class="stat-card"><span>Open reminders</span><strong id="stat-reminders">0</strong><small>Things to remember</small></article>
+    <article class="stat-card"><span>Upcoming events</span><strong id="stat-events">0</strong><small>On your calendar</small></article>
+    <article class="stat-card"><span>Upcoming payments</span><strong id="stat-bills">0</strong><small>Next 30 days</small></article>
+    <article class="stat-card"><span>Loose ends spotted</span><strong id="stat-loose">0</strong><small>Worth checking</small></article>
+  </div>
+  <div class="two-col"><section class="panel"><div class="panel-head"><h3>Coming up</h3><button class="text-btn" data-view-link="calendar">View calendar →</button></div><div id="upcoming-list" class="list"></div></section><section class="panel"><div class="panel-head"><h3>AMY noticed…</h3><button class="text-btn" data-view-link="forgotten">See all →</button></div><div id="detector-preview" class="list"></div></section></div>
+</section>
+
+<section class="view" id="view-calendar">
+  <div class="panel calendar-panel"><div class="calendar-toolbar"><button class="icon-btn" id="prev-month">‹</button><h2 id="month-label"></h2><button class="icon-btn" id="next-month">›</button><button class="primary small" data-open="event-modal">＋ Event</button></div><div class="calendar-grid" id="calendar-grid"></div></div>
+  <div class="panel"><div class="panel-head"><h3 id="selected-date-label">Selected day</h3><button class="text-btn" data-open="event-modal">＋ Add event</button></div><div id="day-events" class="list"></div></div>
+</section>
+
+<section class="view" id="view-reminders"><div class="section-heading"><div><p class="eyebrow">DON'T RELY ON YOUR MEMORY</p><h2>Reminders</h2></div><button class="primary" data-open="reminder-modal">＋ New reminder</button></div><div class="panel"><div id="reminder-list" class="list"></div></div></section>
+
+<section class="view" id="view-bills"><div class="section-heading"><div><p class="eyebrow">MONEY, WITHOUT THE SURPRISES</p><h2>Bills & renewals</h2></div><button class="primary" data-open="bill-modal">＋ Add recurring item</button></div><div class="stats-grid"><article class="stat-card"><span>Monthly estimate</span><strong id="monthly-total">R0</strong><small>Estimated monthly cost</small></article><article class="stat-card"><span>Next 12 months</span><strong id="year-total">R0</strong><small>Projected recurring cost</small></article></div><div class="panel"><div id="bill-list" class="list"></div></div></section>
+
+<section class="view" id="view-forgotten"><div class="section-heading"><div><p class="eyebrow">YOUR SECOND BRAIN</p><h2>Forgotten things detector</h2></div><button class="primary" data-open="note-modal">＋ Add a life note</button></div><div class="notice">AMY uses the information you enter to flag possible loose ends. Suggestions are prompts to check — not confirmed facts.</div><div class="panel"><div id="detector-list" class="list"></div></div><div class="panel"><h3>Give AMY something to keep an eye on</h3><p class="muted">Add notes like “car licence renewal in March”, “return library book”, or “cancel trial before it renews”. AMY checks your notes against reminders, events and recurring items.</p><form id="note-form" class="inline-form"><input id="note-input" placeholder="e.g. Cancel streaming trial before 20 December" required><button class="primary">Save note</button></form></div></section>
+</main>
+</div>
+
+<dialog id="reminder-modal"><form method="dialog" id="reminder-form" class="modal-form"><div class="modal-head"><h2>New reminder</h2><button class="icon-btn close">×</button></div><label>What should AMY remind you?<input name="title" required placeholder="Pay electricity account"></label><div class="form-row"><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" value="09:00"></label></div><label>Repeat<select name="repeat"><option value="none">Does not repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label><label>Priority<select name="priority"><option>Normal</option><option>Important</option><option>Urgent</option></select></label><button class="primary full">Save reminder</button></form></dialog>
+
+<dialog id="event-modal"><form method="dialog" id="event-form" class="modal-form"><div class="modal-head"><h2>Add calendar event</h2><button class="icon-btn close">×</button></div><label>Event title<input name="title" required placeholder="Dentist appointment"></label><div class="form-row"><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" value="10:00"></label></div><label>Notes<input name="notes" placeholder="Address, preparation, etc."></label><button class="primary full">Save event</button></form></dialog>
+
+<dialog id="bill-modal"><form method="dialog" id="bill-form" class="modal-form"><div class="modal-head"><h2>Recurring bill or renewal</h2><button class="icon-btn close">×</button></div><label>Name<input name="title" required placeholder="Internet, insurance, domain renewal"></label><div class="form-row"><label>Amount (ZAR)<input name="amount" type="number" min="0" step=".01" required placeholder="599"></label><label>Next due date<input name="date" type="date" required></label></div><label>Frequency<select name="frequency"><option value="weekly">Weekly</option><option value="monthly" selected>Monthly</option><option value="quarterly">Every 3 months</option><option value="yearly">Yearly</option></select></label><label>Type<select name="kind"><option>Bill</option><option>Subscription</option><option>Renewal</option><option>Other</option></select></label><button class="primary full">Save recurring item</button></form></dialog>
+
+<dialog id="note-modal"><form method="dialog" id="note-modal-form" class="modal-form"><div class="modal-head"><h2>Life note</h2><button class="icon-btn close">×</button></div><label>What should AMY remember?<input name="text" required placeholder="Something you don't want slipping through"></label><button class="primary full">Save note</button></form></dialog>
+
+<dialog id="settings-modal"><form method="dialog" id="settings-form" class="modal-form"><div class="modal-head"><h2>AMY's personality</h2><button class="icon-btn close">×</button></div><label>Your name<input name="name" placeholder="What should AMY call you?"></label><label>Roast intensity<select name="mode"><option value="friendly">Friendly — gentle nudges</option><option value="sassy">Sassy — playful honesty</option><option value="savage">Savage — lovingly blunt</option></select></label><label class="check"><input name="notifications" type="checkbox"> Enable browser notifications</label><button class="primary full">Save settings</button></form></dialog>
+<script src="js/storage.js"></script><script src="js/amy-personality.js"></script><script src="js/app.js"></script>
+</body></html>
