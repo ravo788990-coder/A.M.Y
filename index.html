@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111827"><title>AMY — Assistant Made for You</title>
 <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/amy-stage3.css">
 </head>
 <section id="amy-stage3-root"></section>
 <link rel="stylesheet" href="css/amy-stage3.css">
@@ -51,7 +52,11 @@
 
 <section class="view" id="view-bills"><div class="section-heading"><div><p class="eyebrow">MONEY, WITHOUT THE SURPRISES</p><h2>Bills & renewals</h2></div><button class="primary" data-open="bill-modal">＋ Add recurring item</button></div><div class="stats-grid"><article class="stat-card"><span>Monthly estimate</span><strong id="monthly-total">R0</strong><small>Estimated monthly cost</small></article><article class="stat-card"><span>Next 12 months</span><strong id="year-total">R0</strong><small>Projected recurring cost</small></article></div><div class="panel"><div id="bill-list" class="list"></div></div></section>
 
-<section class="view" id="view-forgotten"><div class="section-heading"><div><p class="eyebrow">YOUR SECOND BRAIN</p><h2>Forgotten things detector</h2></div><button class="primary" data-open="note-modal">＋ Add a life note</button></div><div class="notice">AMY uses the information you enter to flag possible loose ends. Suggestions are prompts to check — not confirmed facts.</div><div class="panel"><div id="detector-list" class="list"></div></div><div class="panel"><h3>Give AMY something to keep an eye on</h3><p class="muted">Add notes like “car licence renewal in March”, “return library book”, or “cancel trial before it renews”. AMY checks your notes against reminders, events and recurring items.</p><form id="note-form" class="inline-form"><input id="note-input" placeholder="e.g. Cancel streaming trial before 20 December" required><button class="primary">Save note</button></form></div></section>
+</section>
+
+<!-- AMY STAGE 3 ASSISTANT -->
+<section id="amy-stage3-root"></section>
+
 </main>
 </div>
 
@@ -64,5 +69,12 @@
 <dialog id="note-modal"><form method="dialog" id="note-modal-form" class="modal-form"><div class="modal-head"><h2>Life note</h2><button class="icon-btn close">×</button></div><label>What should AMY remember?<input name="text" required placeholder="Something you don't want slipping through"></label><button class="primary full">Save note</button></form></dialog>
 
 <dialog id="settings-modal"><form method="dialog" id="settings-form" class="modal-form"><div class="modal-head"><h2>AMY's personality</h2><button class="icon-btn close">×</button></div><label>Your name<input name="name" placeholder="What should AMY call you?"></label><label>Roast intensity<select name="mode"><option value="friendly">Friendly — gentle nudges</option><option value="sassy">Sassy — playful honesty</option><option value="savage">Savage — lovingly blunt</option></select></label><label class="check"><input name="notifications" type="checkbox"> Enable browser notifications</label><button class="primary full">Save settings</button></form></dialog>
-<script src="js/storage.js"></script><script src="js/amy-personality.js"></script><script src="js/app.js"></script>
-</body></html>
+<script src="js/storage.js"></script>
+<script src="js/amy-personality.js"></script>
+<script src="js/app.js"></script>
+
+<!-- AMY STAGE 3 -->
+<script src="js/amy-stage3.js"></script>
+
+</body>
+</html>
